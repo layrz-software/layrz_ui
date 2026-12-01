@@ -291,6 +291,7 @@ class _LayrzDateRangeInputState extends State<LayrzDateRangeInput> {
           onCancel: (drawerContext) => LayrzModalRoute.popIfCurrent(drawerContext),
           onClear: (_) => surfaceKey.currentState?.clear(),
           onSave: (_) => surfaceKey.currentState?.save(),
+          completeHint: context.l10n.pickerRangeAdjustHint,
         ),
       ],
     );

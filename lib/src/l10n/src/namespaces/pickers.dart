@@ -11,6 +11,10 @@ mixin LayrzUiL10nPickersMixin {
   /// exists.
   String get pickerRangeReset => 'Clear selection';
 
+  /// Hint shown above a range picker's actions once the range is complete,
+  /// explaining how to move an endpoint.
+  String get pickerRangeAdjustHint => 'Tap the start or end, then a day inside the range to move it there.';
+
   /// Localized semantics announcement for a day or month cell representing
   /// "today", read in addition to the cell's own date/month label.
   String get pickerTodayLabel => 'Today';

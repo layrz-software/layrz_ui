@@ -1083,4 +1083,31 @@ void main() {
       expect(find.text('CUSTOM 5-10'), findsOneWidget);
     });
   });
+
+  group('LayrzDateRangeInput — range adjust hint', () {
+    guardedTestWidgets('shows the adjust hint only while the range is complete', (tester) async {
+      tester.view.physicalSize = const Size(1600, 1200);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      await pumpThemedApp(
+        tester,
+        LayrzDateRangeInput(
+          labelText: 'Range',
+          value: LayrzDateRange(start: DateTime(2026, 9, 5), end: DateTime(2026, 9, 10)),
+          onChanged: (_) {},
+        ),
+      );
+
+      await tester.tap(find.byType(LayrzInputChrome).first);
+      await tester.pumpAndSettle();
+
+      final l10n = const LayrzUiL10nDefault();
+      expect(find.text(l10n.pickerRangeAdjustHint), findsOneWidget);
+
+      await tester.tap(findButtonLabel(l10n.pickerRangeReset));
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.pickerRangeAdjustHint), findsNothing);
+    });
+  });
 }

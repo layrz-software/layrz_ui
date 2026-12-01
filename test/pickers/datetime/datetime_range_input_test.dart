@@ -1,4 +1,5 @@
 import 'package:flutter/services.dart';
+import 'package:flutter_material_design_icons/flutter_material_design_icons.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:layrz_ui/layrz_ui.dart';
@@ -1435,6 +1436,70 @@ void main() {
       final denseHeight = tester.getSize(find.byType(LayrzInputChrome).first).height;
 
       expect(denseHeight, lessThan(normalHeight));
+    });
+  });
+
+  group('LayrzDateTimeRangeInput — range adjust hint', () {
+    guardedTestWidgets('shows the adjust hint above the actions only while the range is complete', (tester) async {
+      setWide(tester);
+      await pumpThemedApp(
+        tester,
+        _bounded(
+          LayrzDateTimeRangeInput(
+            labelText: 'Trip',
+            startValue: DateTime(2026, 9, 5, 9, 0),
+            endValue: DateTime(2026, 9, 10, 17, 0),
+            onChanged: (_, _) {},
+          ),
+        ),
+      );
+
+      await tester.tap(find.byType(LayrzInputChrome).first);
+      await tester.pumpAndSettle();
+
+      final l10n = const LayrzUiL10nDefault();
+      final hint = find.text(l10n.pickerRangeAdjustHint);
+      expect(hint, findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.ancestor(of: hint, matching: find.byType(Row)).first,
+          matching: find.byIcon(MdiIcons.alertCircleOutline),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        tester.getBottomLeft(hint).dy,
+        lessThanOrEqualTo(tester.getTopLeft(findButtonLabel(l10n.pickerRangeReset)).dy),
+      );
+
+      await tester.tap(findButtonLabel(l10n.pickerRangeReset));
+      await tester.pumpAndSettle();
+      expect(hint, findsNothing);
+    });
+
+    guardedTestWidgets('wraps the adjust hint on a phone-width picker without overflow', (tester) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      await pumpThemedApp(
+        tester,
+        _bounded(
+          LayrzDateTimeRangeInput(
+            labelText: 'Trip',
+            startValue: DateTime(2026, 9, 5, 9, 0),
+            endValue: DateTime(2026, 9, 10, 17, 0),
+            onChanged: (_, _) {},
+          ),
+        ),
+      );
+
+      await tester.tap(find.byType(LayrzInputChrome).first);
+      await tester.pumpAndSettle();
+
+      final hint = find.text(const LayrzUiL10nDefault().pickerRangeAdjustHint);
+      expect(hint, findsOneWidget);
+      expect(tester.getSize(hint).width, lessThanOrEqualTo(320));
     });
   });
 }

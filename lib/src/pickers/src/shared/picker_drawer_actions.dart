@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_material_design_icons/flutter_material_design_icons.dart';
 
 import 'package:layrz_ui/src/extensions/extensions.dart';
 
@@ -60,6 +61,9 @@ class LayrzPickerDrawerActions extends StatelessWidget {
   /// disabled, not omitted, while `canSave` is `false`.
   final ValueChanged<BuildContext> onSave;
 
+  /// Text shown above the buttons while the draft can be saved; `null` shows nothing.
+  final String? completeHint;
+
   /// Creates a new [LayrzPickerDrawerActions].
   const LayrzPickerDrawerActions({
     super.key,
@@ -67,6 +71,7 @@ class LayrzPickerDrawerActions extends StatelessWidget {
     required this.onCancel,
     required this.onClear,
     required this.onSave,
+    this.completeHint,
   });
 
   @override
@@ -93,13 +98,37 @@ class LayrzPickerDrawerActions extends StatelessWidget {
         // LayrzBottomSheet's own action rows), so each button should still
         // size to its own label rather than stretching to fill equal thirds
         // of the row.
-        return Row(
+        final row = Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             for (final (i, action) in actions.indexed) ...[
               if (i > 0) SizedBox(width: tokens.spacing.sp2),
               Flexible(child: action),
             ],
+          ],
+        );
+        final hint = completeHint;
+        if (hint == null || !state.canSave) return row;
+
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(MdiIcons.alertCircleOutline, size: 16, color: tokens.colors.info),
+                SizedBox(width: tokens.spacing.sp1),
+                Flexible(
+                  child: Text(
+                    hint,
+                    style: tokens.typography.label.copyWith(color: tokens.colors.fg2),
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: tokens.spacing.sp2),
+            row,
           ],
         );
       },

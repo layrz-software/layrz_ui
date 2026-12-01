@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.0
+
+- `LayrzDateRangeInput` and `LayrzDateTimeRangeInput` show an info hint above the picker actions once a range is complete: tap the start or end, then a day inside the range to move it there. The hint wraps at any width (no ellipsis) and is localizable through the new `LayrzUiL10n.pickerRangeAdjustHint`.
+
 ## 1.12.1
 
 - Fixed: `LayrzSelectInput` picker rows no longer cut off long items. `itemExtent` is now the minimum row height instead of a fixed one, so an item whose `child` wraps grows to show its full content. Short items keep their previous height.

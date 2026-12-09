@@ -783,12 +783,12 @@ class _LayrzScaffoldShellState<T> extends State<LayrzScaffoldShell<T>> {
               hasMultiselect: widget.multiselectActionsBuilder != null,
               actionsCount: extraActionsCount + 1,
               actionsBuilder: (data) => [
-                ...?extraActions?.call(data),
                 LayrzTableAction(
                   icon: MdiIcons.eyeOutline,
                   labelText: openLabel,
                   onTap: () => _openFromTable(data),
                 ),
+                ...?extraActions?.call(data),
               ],
               onFilteredCountChanged: _publishTableCounts,
             ),

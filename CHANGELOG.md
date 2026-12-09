@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.1
+
+- Changed: in `LayrzScaffoldShell`, the built-in "open" row action now comes first in the table's actions, ahead of the ones returned by `extraActions`. Previously it was appended last.
+
 ## 1.13.0
 
 - `LayrzDateRangeInput` and `LayrzDateTimeRangeInput` show an info hint above the picker actions once a range is complete: tap the start or end, then a day inside the range to move it there. The hint wraps at any width (no ellipsis) and is localizable through the new `LayrzUiL10n.pickerRangeAdjustHint`.

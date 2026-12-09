@@ -2,7 +2,7 @@
 
 ## 1.13.1
 
-- Changed: in `LayrzScaffoldShell`, the built-in "open" row action now comes first in the table's actions, ahead of the ones returned by `extraActions`. Previously it was appended last.
+- Changed: in `LayrzScaffoldShell`, the built-in "open" row action of the desktop table is now the first pinned action, ahead of the ones returned by `tableActionsBuilder`. Previously it was pinned last.
 
 ## 1.13.0
 

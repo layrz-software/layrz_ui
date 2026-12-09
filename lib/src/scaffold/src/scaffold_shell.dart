@@ -179,11 +179,11 @@ class LayrzScaffoldShell<T> extends StatefulWidget {
   final String? showActionLabel;
 
   /// Builds extra per-row actions pinned to the right of the desktop table,
-  /// before the built-in "open" button, for the row of [item].
+  /// after the built-in "open" button, for the row of [item].
   ///
   /// Each row may return a different number of actions (e.g. omit delete when
   /// it is not allowed); the pinned column fits the row with the most, and the
-  /// open button always stays rightmost. Only used while the desktop table
+  /// open button is always pinned first. Only used while the desktop table
   /// default view is showing. When null, the open button is the only pinned
   /// action.
   final List<LayrzTableAction> Function(T item)? tableActionsBuilder;
@@ -314,7 +314,7 @@ class LayrzScaffoldShell<T> extends StatefulWidget {
   ///   shell never disposes it). Idle-but-valid on a compact-only shell.
   /// - [showActionLabel]: Label/tooltip for the desktop table's built-in per-row open
   ///   button. Defaults to null, which uses the localized "Open item" string.
-  /// - [tableActionsBuilder]: Extra per-row actions pinned before the open button in the
+  /// - [tableActionsBuilder]: Extra per-row actions pinned after the open button in the
   ///   desktop table; the count may vary per row. Defaults to null (only the open button).
   /// - [sheetInitialSize]: The fraction of the screen height the narrow-layout detail
   ///   sheet opens at. Defaults to [kLayrzScaffoldSheetInitialSize] (`0.5`).
@@ -740,8 +740,8 @@ class _LayrzScaffoldShellState<T> extends State<LayrzScaffoldShell<T>> {
   ///
   /// [LayrzTable] has no whole-row tap affordance, so the shell recycles the
   /// table's own per-row actions slot ([LayrzTable.actionsBuilder]) for a
-  /// built-in "open" button, pinned last after any
-  /// [LayrzScaffoldShell.tableActionsBuilder] actions. Its tap
+  /// built-in "open" button, pinned first, with any
+  /// [LayrzScaffoldShell.tableActionsBuilder] actions following it. Its tap
   /// resolves the tapped data object back to its [LayrzScaffoldItem] and fires
   /// [LayrzScaffoldShell.onItemTap] — the same callback the list rows use — so
   /// the app opens the detail exactly as it does from the list, collapsing the

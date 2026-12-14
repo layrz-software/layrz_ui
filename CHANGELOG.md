@@ -3,6 +3,7 @@
 ## 1.13.1
 
 - Changed: in `LayrzScaffoldShell`, the built-in "open" row action of the desktop table is now the first pinned action, ahead of the ones returned by `tableActionsBuilder`. Previously it was pinned last.
+- Fixed: the closed field of `LayrzMultiSelectInput` (and `LayrzDualListInput` on compact screens) no longer shows only commas for items whose `child` is not a plain `Text` or `RichText`, such as a `Row` with an avatar. Those items now show the first of their `searchableStrings`.
 
 ## 1.13.0
 

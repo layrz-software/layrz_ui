@@ -159,6 +159,30 @@ void main() {
       expect(text.data, startsWith('Option number 0, Option number 1'));
       expect(tester.takeException(), isNull);
     });
+
+    guardedTestWidgets('a non-text child falls back to its first searchable string', (tester) async {
+      final richItems = <LayrzSelectItem<String>>[
+        const LayrzSelectItem(
+          value: 'apple',
+          child: Row(children: [Icon(MdiIcons.food), Text('Apple')]),
+          searchableStrings: {'Apple', 'Fruit'},
+        ),
+        const LayrzSelectItem(value: 'banana', child: Text('Banana'), searchableStrings: {'Banana'}),
+        const LayrzSelectItem(value: 'cherry', child: Icon(MdiIcons.food)),
+      ];
+
+      await pumpThemedApp(
+        tester,
+        LayrzMultiSelectInput<String>(
+          items: richItems,
+          itemExtent: 52,
+          labelText: 'Fruits',
+          value: const ['apple', 'banana', 'cherry'],
+        ),
+      );
+
+      expect(find.text('Apple, Banana, '), findsOneWidget);
+    });
   });
 
   group('LayrzMultiSelectInput — staged-with-Save commit model', () {

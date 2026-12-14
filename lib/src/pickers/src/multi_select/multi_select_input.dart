@@ -254,14 +254,11 @@ class _LayrzMultiSelectInputState<T> extends State<LayrzMultiSelectInput<T>> {
   /// comma-joined display (see the class doc).
   ///
   /// [LayrzSelectItem.child] is an arbitrary [Widget] with no separate
-  /// label string — this walks it looking for [Text]/[RichText], mirroring
-  /// how [LayrzSelectItem.searchableStrings] is the item's *only* other
-  /// string surface. A [child] that renders no text at all (a bare icon or
-  /// color swatch with no [Semantics] label) contributes an empty string,
-  /// which reads as an extra `", "` in the joined output rather than
-  /// silently dropping the item — a caller relying on this display for a
-  /// non-textual item should supply `searchableStrings` with the intended
-  /// label text instead, or accept the visual gap.
+  /// label string — a direct [Text]/[RichText] child is read as is; any other
+  /// child (a [Row] with an avatar, a bare icon) falls back to the first of
+  /// [LayrzSelectItem.searchableStrings]. An item with neither contributes an
+  /// empty string, which reads as an extra `", "` rather than silently
+  /// dropping the item.
   String _labelFor(LayrzSelectItem<T> item) {
     final widgetToInspect = item.child;
     if (widgetToInspect is Text) {
@@ -270,7 +267,7 @@ class _LayrzMultiSelectInputState<T> extends State<LayrzMultiSelectInput<T>> {
     if (widgetToInspect is RichText) {
       return widgetToInspect.text.toPlainText();
     }
-    return '';
+    return item.searchableStrings.firstOrNull ?? '';
   }
 
   /// Builds the comma-joined label string for [_displayedValues], in

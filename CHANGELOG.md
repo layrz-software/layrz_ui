@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.13.1
+
+- Changed: in `LayrzScaffoldShell`, the built-in "open" row action of the desktop table is now the first pinned action, ahead of the ones returned by `tableActionsBuilder`. Previously it was pinned last.
+- Fixed: the closed field of `LayrzMultiSelectInput` (and `LayrzDualListInput` on compact screens) no longer shows only commas for items whose `child` is not a plain `Text` or `RichText`, such as a `Row` with an avatar. Those items now show the first of their `searchableStrings`.
+
 ## 1.13.0
 
 - `LayrzDateRangeInput` and `LayrzDateTimeRangeInput` show an info hint above the picker actions once a range is complete: tap the start or end, then a day inside the range to move it there. The hint wraps at any width (no ellipsis) and is localizable through the new `LayrzUiL10n.pickerRangeAdjustHint`.

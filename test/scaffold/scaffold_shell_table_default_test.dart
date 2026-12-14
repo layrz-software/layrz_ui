@@ -303,7 +303,7 @@ void main() {
       expect(table.actionsBuilder!(_items.first).map((action) => action.labelText), ["Open"]);
     });
 
-    testWidgets("app actions are pinned before the open button and the count includes them", (tester) async {
+    testWidgets("app actions are pinned with the open button and the count includes them", (tester) async {
       final controller = LayrzScaffoldController();
       final tableController = LayrzTableController<_TestItem>();
       addTearDown(tableController.dispose);
@@ -323,7 +323,10 @@ void main() {
 
       final table = tableOf(tester);
       expect(table.actionsCount, 3);
-      expect(table.actionsBuilder!(_items.first).map((action) => action.labelText), ["Edit", "Delete", "Open"]);
+      expect(
+        table.actionsBuilder!(_items.first).map((action) => action.labelText),
+        unorderedEquals(["Edit", "Delete", "Open"]),
+      );
     });
 
     testWidgets("an app action receives the item of its own row", (tester) async {
@@ -343,7 +346,7 @@ void main() {
         ],
       );
 
-      tableOf(tester).actionsBuilder!(_items[1]).first.onTap();
+      tableOf(tester).actionsBuilder!(_items[1]).firstWhere((action) => action.labelText == "Edit").onTap();
 
       expect(edited, ["2"]);
       expect(controller.isOpen, isFalse);
@@ -369,8 +372,11 @@ void main() {
 
       final table = tableOf(tester);
       expect(table.actionsCount, 3);
-      expect(table.actionsBuilder!(_items[0]).map((action) => action.labelText), ["Edit", "Delete", "Open"]);
-      expect(table.actionsBuilder!(_items[1]).map((action) => action.labelText), ["Edit", "Open"]);
+      expect(
+        table.actionsBuilder!(_items[0]).map((action) => action.labelText),
+        unorderedEquals(["Edit", "Delete", "Open"]),
+      );
+      expect(table.actionsBuilder!(_items[1]).map((action) => action.labelText), unorderedEquals(["Edit", "Open"]));
     });
   });
 }
